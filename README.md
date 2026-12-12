@@ -82,7 +82,8 @@ lazimatus-slothesis/
 
 ### 1. Install From Source
 ```powershell
-cd multimodal-gaze-gesture
+git clone https://github.com/yo-yogya/lazimatus-slothesis.git
+cd lazimatus-slothesis
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
