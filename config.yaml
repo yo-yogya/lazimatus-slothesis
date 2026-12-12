@@ -1,0 +1,93 @@
+# Multimodal Gaze + Complex Hand Gesture Control System Configuration
+
+camera:
+  device_id: 0
+  width: 1280
+  height: 720
+  target_fps: 30
+  mirror: true
+  low_light_fps_boost: true
+
+gaze:
+  model_name: "ridge"            # ridge | elastic_net | svr | tiny_mlp
+  calibration_method: "9p"       # 9p | 5p | lissajous
+  smoother: "kalman"             # kalman | kalman_ema | kde | noop
+  ema_alpha: 0.25
+  stabilizer: "one_euro"         # one_euro | none | fixation_cluster (zero intentional delay)
+  buffer_delay_ms: 0             # 0 ms: no intentional latency added to gaze location
+  stabilizer_window_sec: 1.0     # Rolling window (s) if fixation_cluster mode is selected
+  shake_radius_px: 120.0         # Max RMS radius (px) treated as circular/fixation jitter
+  saccade_exit_px: 165.0         # Distance (px) to break fixation or override mouse yield
+  saccade_confirm_frames: 3      # Frames required to confirm intentional eye saccade in cluster mode
+  deadband_px: 16.0              # Deadband (px) around mean in fixation_cluster mode
+  stabilizer_smooth_alpha: 0.25  # Glide strength in fixation_cluster mode
+  trim_fraction: 0.15            # Discard top 15% spatial outlier frames in fixation_cluster mode
+  pre_blink_discard_ms: 0.0      # 0 ms: no lookahead buffering delay
+  post_blink_hold_ms: 0.0        # 0 ms: resume immediately once eyelids reopen
+  one_euro_min_cutoff: 0.25      # Low cutoff (Hz) calms eye drift with 0 ms buffer delay
+  one_euro_beta: 0.003           # Gentler velocity scaling suppresses micro-tremor spikes
+  drift_deadband_px: 28.0        # Soft radial deadzone (px) absorbs slow fixation drift
+  drift_sensitivity: "low"       # low | medium | high (UI preset)
+  calibration_file: "models/eyetrax_calibration.pkl"
+  face_landmarker_model: "models/face_landmarker.task"
+  calibration_hotkey: "c"
+
+gestures:
+  hand_landmarker_model: "models/hand_landmarker.task"
+  num_hands: 2
+  min_detection_confidence: 0.55
+  min_presence_confidence: 0.55
+  min_tracking_confidence: 0.55
+  min_hand_confidence: 0.60
+  trajectory_buffer_size: 20
+
+  # Palm-normalized thresholds (relative to S = ||P_9 - P_0||_2 + eps)
+  pinch_threshold: 0.30          # T_pinch entry
+  pinch_release_threshold: 0.44  # hysteresis exit
+  palm_hold_ms: 500              # G01: static open palm >= 500 ms
+  palm_max_speed: 1.60           # max normalized wrist speed (palm-units/sec)
+  index_tap_max_ms: 350          # G02: index pinch released < 350 ms
+  index_drag_hold_ms: 350        # G03: index pinch held >= 350 ms
+  middle_tap_max_ms: 400         # G04: middle pinch released < 400 ms
+  swipe_window_ms: 300           # G05: displacement window <= 300 ms
+  swipe_threshold: 0.42          # T_swipe in palm-normalized units
+  two_hand_spread_deadzone: 0.025  # G06: normalized inter-hand distance delta
+  wrist_roll_deadzone_deg: 3.5   # G07: continuous wrist roll delta in degrees
+  fist_hold_ms: 500              # G08: 4 fingers curled >= 500 ms locks/unlocks last gaze spot
+  fist_wrist_deadzone: 0.004     # G08: ignore sub-pixel wrist micro-noise while fist held
+
+fusion:
+  sync_window_ms: 200            # Max age difference between gaze and gesture streams
+  cooldown_ms: 320               # 250-400 ms cooldown after discrete commands
+  dropout_grace_ms: 120          # Safe cancel if hand exits during active continuous state
+  gaze_guided_drag: false        # False = wrist translation drag; True = gaze-guided drag
+  drag_gain_px: 1400.0           # Wrist translation scale during G03 drag
+  wrist_adjust_gain_px: 900.0    # Fine cursor adjustment scale relative to closed wrist (G08)
+  post_adjust_hold_sec: 3.0      # Keep gaze location stationary for 3s (or until new gesture) after closed-wrist adjust
+  pause_on_physical_mouse: false # Allow both gestures and mouse/trackpad simultaneously
+  mouse_yield_ms: 1500           # Yield gaze cursor briefly while physically using mouse; gestures remain armed
+
+actions:
+  dry_run: true                  # Safe default: log/overlay only; live requires --live or UI toggle
+  follow_gaze_cursor: true       # Move OS cursor in real time with stabilized gaze when IDLE_ARMED & --live
+  backend: "win32"               # win32 | pyautogui
+  bindings:
+    G01: "toggle_armed"
+    G02: "left_click"
+    G03: "drag_move"
+    G04: "right_click"
+    G05_UP: "scroll_up"
+    G05_DOWN: "scroll_down"
+    G05_LEFT: "panel_prev"
+    G05_RIGHT: "panel_next"
+    G06: "zoom_analog"
+    G07: "dial_analog"
+    G08: "lock_gaze_spot"
+  scroll_notches: 3
+  zoom_sensitivity: 12.0
+  dial_mode: "volume"            # volume | scrub_arrows
+
+ui:
+  show_hud: true
+  show_screen_overlay: true      # Floating click-through reticle on the main Windows screen
+  hud_window_name: "Multimodal Gaze + Gesture HUD"

@@ -1,0 +1,24 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# PyInstaller build artifacts (rebuild locally via build_exe.py)
+build/
+dist/
+*.exe
+*.spec
+
+# Personal calibration & runtime logs
+models/*.pkl
+logs/
+*.log
+.mgg_write_probe
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
