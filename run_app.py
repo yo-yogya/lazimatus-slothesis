@@ -1,4 +1,4 @@
-"""Standalone entrypoint for MultimodalGazeGesture.exe and python run_app.py."""
+"""Standalone entrypoint for LazimatusSlothesis.exe and python run_app.py."""
 
 from __future__ import annotations
 

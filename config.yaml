@@ -1,4 +1,5 @@
-# Multimodal Gaze + Complex Hand Gesture Control System Configuration
+# Lazimatus Slothesis — Lazy Eye Gaze + Hand Gesture Control Configuration
+# Works with any webcam or virtual camera (adjust camera.device_id below)
 
 camera:
   device_id: 0
@@ -90,4 +91,4 @@ actions:
 ui:
   show_hud: true
   show_screen_overlay: true      # Floating click-through reticle on the main Windows screen
-  hud_window_name: "Multimodal Gaze + Gesture HUD"
+  hud_window_name: "Lazimatus Slothesis HUD"

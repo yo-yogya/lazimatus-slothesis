@@ -1,4 +1,4 @@
-"""Desktop Control Hub UI for easy access to calibration, gesture preview, HUD, and config."""
+"""Chill Control Hub UI for Lazimatus Slothesis — couch-ready eye gaze & hand gesture control."""
 
 from __future__ import annotations
 
@@ -57,7 +57,7 @@ def _dark_titlebar(root: tk.Tk) -> None:
 
 
 class MultimodalLauncherApp:
-    """Easy-access Control Hub for Gaze-to-Select, Gesture-to-Act."""
+    """Easy-access Lazimatus Slothesis Control Hub for Gaze-to-Select, Gesture-to-Act."""
 
     def __init__(self, root: tk.Tk, cfg: AppConfig) -> None:
         self.root = root
@@ -90,7 +90,13 @@ class MultimodalLauncherApp:
         self._poll_logs()
 
     def _configure_window(self) -> None:
-        self.root.title("Multimodal Gaze + Gesture Control Hub")
+        self.root.title("Lazimatus Slothesis — Lazy Gaze + Gesture Hub")
+        try:
+            icon_p = resolve_asset_path("assets/app_icon.ico")
+            if icon_p.exists():
+                self.root.iconbitmap(str(icon_p))
+        except Exception:
+            pass
         self.root.configure(bg=BG_APP)
         try:
             dpi = ctypes.windll.user32.GetDpiForSystem()
@@ -162,10 +168,10 @@ class MultimodalLauncherApp:
 
         lh = tk.Frame(hdr, bg=BG_CARD)
         lh.grid(row=0, column=0, sticky="w")
-        tk.Label(lh, text="Multimodal Gaze + Gesture Control", font=("Segoe UI", 16, "bold"), bg=BG_CARD, fg=FG_TEXT).pack(anchor="w")
+        tk.Label(lh, text="lazimatus slothesis", font=("Segoe UI", 16, "bold"), bg=BG_CARD, fg=ACCENT_CYAN).pack(anchor="w")
         tk.Label(
             lh,
-            text=f"EyeTrax Gaze-to-Select + MediaPipe 8-Gesture FSM   |   Screen: {self.screen_w}x{self.screen_h} px",
+            text=f"Control from anywhere with a webcam or virtual camera — eyes aim, hands act   |   Screen: {self.screen_w}x{self.screen_h} px",
             font=("Segoe UI", 9),
             bg=BG_CARD,
             fg=FG_MUTED,
@@ -254,8 +260,8 @@ class MultimodalLauncherApp:
         )
         self._card_btn(
             grid,
-            "Launch Multimodal Gaze + Gesture Control",
-            "Runs EyeTrax + 8-Gesture FSM + Action Dispatcher",
+            "Launch Lazimatus Slothesis",
+            "Couch & Desk Ready: Eyes Aim + 8-Gesture FSM + Virtual Cam Friendly",
             ACCENT_CYAN,
             lambda: self._launch("run"),
             row=1, col=0, colspan=3, hero=True,

@@ -87,7 +87,7 @@ def run_multimodal_pipeline(
     follow_cursor = bool(act_cfg.get("follow_gaze_cursor", True))
     hud_enabled = bool(ui_cfg.get("show_hud", True)) if show_hud is None else show_hud
     overlay_enabled = bool(ui_cfg.get("show_screen_overlay", True)) if show_screen_overlay is None else show_screen_overlay
-    win_name = str(ui_cfg.get("hud_window_name", "Multimodal Gaze + Gesture HUD"))
+    win_name = str(ui_cfg.get("hud_window_name", "Lazimatus Slothesis HUD"))
 
     cam = CameraWorker(
         device_id=int(cam_cfg.get("device_id", 0)),
@@ -314,8 +314,8 @@ def run_multimodal_pipeline(
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="multimodal-gaze-gesture",
-        description="Multimodal EyeTrax Gaze + MediaPipe 8-Gesture Control System",
+        prog="lazimatus-slothesis",
+        description="Lazimatus Slothesis — Couch-Ready EyeTrax Gaze + MediaPipe 8-Gesture Controller",
     )
     p.add_argument(
         "mode",

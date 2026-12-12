@@ -1,4 +1,4 @@
-"""Build standalone MultimodalGazeGesture.exe with PyInstaller + bundled config/models."""
+"""Build standalone LazimatusSlothesis.exe with PyInstaller + bundled config/models."""
 
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ def build() -> int:
         "--windowed",
         "--onefile",
         "--name",
-        "MultimodalGazeGesture",
+        "LazimatusSlothesis",
         "--distpath",
         str(ROOT),
         "--workpath",
@@ -51,6 +51,8 @@ def build() -> int:
         str(ROOT),
         "--icon",
         str(ICON_PATH),
+        "--add-data",
+        f"{ROOT / 'assets' / 'app_icon.ico'};assets",
         "--add-data",
         f"{ROOT / 'config.yaml'};.",
         "--add-data",

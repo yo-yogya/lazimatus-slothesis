@@ -31,7 +31,7 @@ def writable_root() -> Path:
         probe.unlink(missing_ok=True)
         return exe_dir
     except OSError:
-        target = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "MultimodalGazeGesture"
+        target = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "LazimatusSlothesis"
         target.mkdir(parents=True, exist_ok=True)
         return target
 
